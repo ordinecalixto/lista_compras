@@ -30,32 +30,57 @@
           <h2>Compras da semana</h2>
         </div>
         <div>
-          <label for="add-item">novos itens</label>
+          <label for="input-text">novos itens</label>
           <div class="add">
-            <input type="text" id="add-item" name="add-item" placeholder="Adicione um novo item">
-            <button type="button">Adicionar item</button>
+            <input type="text" id="input-text" name="input-text" placeholder="Adicione um novo item">
+            <button type="button" id="add-task">Adicionar item</button>
           </div>
         </div>
-        <div>
+        <div id="lista-compras">
           <label for="check">lista de compras</label>
           <div class="box-task">
             <input type="checkbox" name="check" id="check">
-            <span id="task-span">Comprar pão para café da manhã</span>
-            <img src="assets/lixeira.svg" alt="remover">
+            <span id="task-span">Café preto</span>
+            <button type="button" class="remove-task">
+              <img src="assets/lixeira.png" alt="remover">
+            </button>
+          </div>
+          <div class="box-task">
+            <input type="checkbox" name="check" id="check">
+            <span id="task-span">Pão de forma</span>
+            <button type="button" class="remove-task">
+              <img src="assets/lixeira.png" alt="remover">
+            </button>
+          </div>
+          <div class="box-task">
+            <input type="checkbox" name="check" id="check">
+            <span id="task-span">Suco de Laranja</span>
+            <button type="button" class="remove-task">
+              <img src="assets/lixeira.png" alt="remover">
+            </button>
+          </div>
+          <div class="box-task">
+            <input type="checkbox" name="check" id="check">
+            <span id="task-span">Bolacha</span>
+            <button type="button" class="remove-task">
+              <img src="assets/lixeira.png" alt="remover">
+            </button>
           </div>
         </div>
-        <div>
-          <label for="box-alert">alerta</label>
-          <div class="box-alert">
+        <div id="alert">
+          
+          <!-- Esta é o box de alerta criei inicialmente conform o HTML estou deixando aqui para conferencia do professor se for o caso -->
+          <!-- <label for="box-alert">alerta</label> -->
+
+          <!-- <div class="box-alert">
             <img src="assets/warning-white.svg" alt="alert">
             <span>O item foi removido da lista</span>
-            <img src="assets/delete-small-white.svg" alt="fechar">
-          </div>
+            <img src="assets/delete-small-white.svg" alt="fechar">          
+          </div> -->
+
         </div>
-      </div>      
     </main>
   </div>
-
   <script src="scripts.js"></script>
 </body>
 </html>

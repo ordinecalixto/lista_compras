@@ -49,6 +49,7 @@
   margin-bottom: 2.75rem;
 }
 
+/* Caixa para criar uma nova task */
 .add {
   display: flex;
   gap: 1rem;
@@ -90,6 +91,7 @@
 
 }
 
+/* Caixa de tasks criadas */
 .box-task {
   display: flex;
   align-items: center;
@@ -109,16 +111,22 @@
     height: 1rem;
   }
 
-  >img {
-    all: unset;
-    margin-left: auto;
-  }
-
   > span {
     background-color: var(--background-secondary);
   }
+  
+  > button {
+    all: unset;
+    margin-left: auto;
+    cursor: pointer;
+    > img {
+      background: transparent;
+    }
+  }
+
 }
 
+/* Caixa de alerta */
 .box-alert {
   display: flex;
   align-items: center;
@@ -144,19 +152,23 @@
   >img:nth-of-type(2) {
     all: unset;
     margin-left: auto;
+    cursor: pointer;
   }
 
   > span {
     background-color: var(--color-danger);
   }
+
+
 }
 
-
+/* Labels */
 label {
   color: var(--content-tertiary);
 }
 
-button {
+/* Botão */
+#add-task {
   all: unset;
   width: 10rem;
   text-align: center;
@@ -165,18 +177,24 @@ button {
   font: var(--text-label);
   padding: .75rem 1.5rem;
   border-radius: .75rem;
+  cursor: pointer;
   &:hover, &:focus {
     background-color: var(--color-brand-hover);
   }
 }
 
+/* Checkbox */
 input[type="checkbox"] {
   appearance: none;
   position: relative;
+  background: transparent;
   background-image: url("../assets/check.svg");
+  cursor: pointer;
 }
 
 input[type="checkbox"]:checked {
   position: relative;
+  background: transparent;
   background-image: url("../assets/check-selected.svg");
+  cursor: pointer;
 }
