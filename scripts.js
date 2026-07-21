@@ -3,14 +3,14 @@
 const taskInput = document.getElementById("input-text");
 
 // definindo uma constante para monitorar o click do botao
-const addTask = document.getElementById("add-task");
+const addTask = document.getElementById("button-add-task");
 
 //guardando a div que o js precisa criar uma nova task na lista
 const listaCompras = document.getElementById("lista-compras");
 
 // const removeTask = document.querySelectorAll(".remove-task");
 
-// Monitorando o evento de clique do botao
+// Monitorando o evento de clique do botão
 addTask.addEventListener("click", () => {
 
   // guardando o input do texto para ser colocado na nova task.
@@ -19,7 +19,7 @@ addTask.addEventListener("click", () => {
   // Verificar se o campo task esta preenchido com texto
   if (taskText) {
 
-    // criando a div
+    // criando a div (QUERO CRIAR UMA FUNÇÃO PRA ISSO)
     const taskItem = document.createElement("div");
     taskItem.className = "box-task";
     // criando o input de checkbox
@@ -41,29 +41,39 @@ addTask.addEventListener("click", () => {
       if (removeTask) {
         removeTask.remove();
         
+        // Criando total a div de alerta (QUERO CRIAR UMA FUNÇÃO PRA ISSO)
         const alert = document.getElementById("alert");
-        console.log(alert);
-        
         const alertMessage = document.createElement("div");
         alertMessage.className = "box-alert";
-
         const alertImgAttention = document.createElement("img");
-        alertImgAttention.src = "assets/warning-white.svg";
-        
+        alertImgAttention.src = "assets/warning-white.svg";        
         const alertSpan = document.createElement("span");
         alertSpan.textContent = "O item foi removido da lista";
-
+        const alertButton = document.createElement("button");
+        alertButton.type = "button";
+        alertButton.className = "close-alert";
         const alertImgClose = document.createElement("img");
         alertImgClose.src = "assets/delete-small-white.svg";
 
         alert.appendChild(alertMessage);
         alertMessage.appendChild(alertImgAttention);
         alertMessage.appendChild(alertSpan);
-        alertMessage.appendChild(alertImgClose);
+        alertMessage.appendChild(alertButton);
+        alertButton.appendChild(alertImgClose);
         
+        // Deixando a mensagem visível apenas 1 segundo
         setTimeout(() => {
           alertMessage.remove();
-        }, 1000);
+        }, 2000);
+
+        // Monitoramento do botão de excluir caso o usuário clique em excluir na mensagem de alerta
+        alertButton.addEventListener("click", () => {
+          const removeAlert = alertButton.closest(".close-alert");
+          if (removeAlert) {
+            alertMessage.remove();
+          }
+        })
+
       }
     });
 
@@ -90,6 +100,11 @@ addTask.addEventListener("click", () => {
   
 });
 
+// TO DO - Quero criar funcoes para trabalhar com funcoes no momento de criar uma task nova no box e no momento de criar o alerta
+
+
+
+// Remove itens de taregas da estrutra do html, isso teoricamente em um projeto normal nao existiria
 // Isso so esta aqui porque estou fazendo aparecer no html, mas tenho que tirar quando deixar executando certinho mesmo
 
 document.querySelectorAll(".remove-task").forEach((button) => {
